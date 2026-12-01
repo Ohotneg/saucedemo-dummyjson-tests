@@ -1,3 +1,4 @@
+import os
 import pytest
 import allure
 from selenium import webdriver
@@ -20,8 +21,13 @@ def driver():
         "profile.password_manager_enabled": False,
         "profile.password_manager_leak_detection": False
     }
-
     options.add_experimental_option("prefs", prefs)
+
+    # Headless mode for Docker
+    if os.getenv("HEADLESS", "false").lower() == "true":
+        options.add_argument("--headless=new")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
 
     browser = webdriver.Chrome(options=options)
 

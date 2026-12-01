@@ -1,0 +1,11 @@
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: saucedemo-dummyjson-tests
+    environment:
+      HEADLESS: "true"
+    volumes:
+      - ./allure-results:/app/allure-results
+    command: pytest --clean-alluredir --alluredir=allure-results -v
