@@ -23,6 +23,8 @@ pipeline {
         always {
             script {
                 try {
+                    sh 'docker compose cp tests:/app/allure-results ./allure-results'
+
                     allure([
                         includeProperties: false,
                         jdk: '',
