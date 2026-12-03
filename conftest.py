@@ -29,7 +29,16 @@ def driver():
         options.add_argument("--no-sandbox")
         options.add_argument("--disable-dev-shm-usage")
 
-    browser = webdriver.Chrome(options=options)
+    # Local or Remote WebDriver
+    remote_url = os.getenv("REMOTE_URL")
+
+    if remote_url:
+        browser = webdriver.Remote(
+            command_executor=remote_url,
+            options=options
+        )
+    else:
+        browser = webdriver.Chrome(options=options)
 
     yield browser
 
