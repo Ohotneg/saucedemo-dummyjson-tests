@@ -1,4 +1,10 @@
 services:
+  selenium:
+    image: selenium/standalone-chrome:latest
+    shm_size: 2gb
+    ports:
+      - "4444:4444"
+
   tests:
     build:
       context: .
@@ -6,6 +12,9 @@ services:
     image: saucedemo-dummyjson-tests
     environment:
       HEADLESS: "true"
+      REMOTE_URL: "http://selenium:4444"
     volumes:
       - ./allure-results:/app/allure-results
+    depends_on:
+      - selenium
     command: pytest --clean-alluredir --alluredir=allure-results -v
