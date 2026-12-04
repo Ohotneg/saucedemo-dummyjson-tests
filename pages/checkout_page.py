@@ -2,6 +2,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+
 class CheckoutPage:
     FIRST_NAME_FIELD = (By.ID, "first-name")
     LAST_NAME_FIELD = (By.ID, "last-name")
@@ -21,7 +22,9 @@ class CheckoutPage:
     def fill_form(self, first_name, last_name, postal_code):
         self.driver.find_element(*self.FIRST_NAME_FIELD).send_keys(first_name)
         self.driver.find_element(*self.LAST_NAME_FIELD).send_keys(last_name)
-        self.driver.find_element(*self.POSTAL_CODE_FIELD).send_keys(postal_code)
+        self.driver.find_element(
+            *self.POSTAL_CODE_FIELD
+        ).send_keys(postal_code)
 
     def continue_checkout(self):
         button = WebDriverWait(self.driver, 10).until(

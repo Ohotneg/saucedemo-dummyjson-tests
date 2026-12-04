@@ -5,6 +5,7 @@ from pages.inventory_page import InventoryPage
 from pages.product_page import ProductPage
 from pages.cart_page import CartPage
 
+
 @pytest.mark.ui
 @allure.title("Отображение каталога товаров")
 def test_inventory_page_displays_products(driver):
@@ -21,6 +22,7 @@ def test_inventory_page_displays_products(driver):
 
     with allure.step("Проверить количество товаров"):
         assert inventory_page.get_products_count() == 6
+
 
 @pytest.mark.ui
 @pytest.mark.parametrize(
@@ -55,6 +57,7 @@ def test_products_sorting(driver, option, sort_by_price, reverse):
         expected = sorted(actual, reverse=reverse)
         assert actual == expected
 
+
 @pytest.mark.ui
 @allure.title("Открытие карточки товара")
 def test_open_product_card(driver):
@@ -77,6 +80,7 @@ def test_open_product_card(driver):
         assert product_page.get_product_description() != ""
         assert product_page.get_product_price() > 0
 
+
 @pytest.mark.ui
 @allure.title("Добавление товара в корзину")
 def test_add_product_to_cart(driver):
@@ -94,6 +98,7 @@ def test_add_product_to_cart(driver):
 
     with allure.step("Проверить счётчик корзины"):
         assert inventory_page.get_cart_badge_count() == 1
+
 
 @pytest.mark.ui
 @allure.title("Проверка отображения товара в корзине")
@@ -119,6 +124,7 @@ def test_product_appears_in_cart(driver):
     with allure.step("Проверить содержимое корзины"):
         assert cart_page.get_products_count() == 1
         assert cart_page.get_product_names() == [product_name]
+
 
 @pytest.mark.ui
 @allure.title("Удаление товара из корзины")
