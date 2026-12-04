@@ -1,6 +1,7 @@
 import pytest
 import allure
 
+
 @pytest.mark.api
 @allure.title("Получение списка пользователей")
 def test_get_users_list(api_client):
@@ -21,6 +22,7 @@ def test_get_users_list(api_client):
         assert len(data["users"]) > 0
         assert data["total"] > 0
 
+
 @pytest.mark.api
 @allure.title("Получение пользователя по ID")
 def test_get_user_by_id(api_client):
@@ -38,10 +40,11 @@ def test_get_user_by_id(api_client):
         assert user["lastName"]
         assert user["email"]
 
+
 @pytest.mark.api
 @allure.title("Получение несуществующего пользователя")
 def test_get_nonexistent_user(api_client):
-    with allure.step("Отправить GET-запрос для получения несуществующего пользователя"):
+    with allure.step("GET-запрос для получения несуществующего пользователя"):
         response = api_client.get("/users/999999")
 
     with allure.step("Проверить статус 404"):

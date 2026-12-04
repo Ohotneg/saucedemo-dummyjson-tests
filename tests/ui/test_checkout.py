@@ -5,6 +5,7 @@ from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 
+
 @pytest.mark.ui
 @allure.title("Проверка обязательных полей оформления заказа")
 def test_checkout_required_fields(driver):
@@ -30,6 +31,7 @@ def test_checkout_required_fields(driver):
 
     with allure.step("Проверить сообщение об обязательном поле"):
         assert "First Name is required" in checkout_page.get_error_message()
+
 
 @pytest.mark.ui
 @allure.title("Успешное оформление заказа")

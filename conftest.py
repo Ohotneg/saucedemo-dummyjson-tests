@@ -5,11 +5,13 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from api.client import APIClient
 
+
 @pytest.fixture
 def api_client():
     client = APIClient()
     yield client
     client.session.close()
+
 
 @pytest.fixture
 def driver():
@@ -43,6 +45,7 @@ def driver():
     yield browser
 
     browser.quit()
+
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):

@@ -1,6 +1,7 @@
 import pytest
 import allure
 
+
 @pytest.mark.api
 @allure.title("Получение списка товаров")
 def test_get_products_list(api_client):
@@ -19,6 +20,7 @@ def test_get_products_list(api_client):
         assert len(data["products"]) > 0
         assert data["total"] > 0
 
+
 @pytest.mark.api
 @allure.title("Получение товара по ID")
 def test_get_product_by_id(api_client):
@@ -35,6 +37,7 @@ def test_get_product_by_id(api_client):
         assert "price" in product
         assert "category" in product
 
+
 @pytest.mark.api
 @allure.title("Получение несуществующего товара")
 def test_get_nonexistent_product(api_client):
@@ -43,6 +46,7 @@ def test_get_nonexistent_product(api_client):
 
     with allure.step("Проверить статус 404"):
         assert response.status_code == 404
+
 
 @pytest.mark.api
 @pytest.mark.parametrize("product_id", [1, 2, 3, 10, 20])
@@ -59,6 +63,7 @@ def test_get_product_by_different_ids(api_client, product_id):
         assert product["id"] == product_id
         assert product["title"]
         assert product["price"] > 0
+
 
 @pytest.mark.api
 @allure.title("Поиск товаров по ключевому слову")
@@ -80,6 +85,7 @@ def test_search_products(api_client):
             assert "phone" in product["title"].lower() or \
                    "phone" in product["description"].lower()
 
+
 @pytest.mark.api
 @allure.title("Получение товаров по категории")
 def test_get_products_by_category(api_client):
@@ -95,6 +101,7 @@ def test_get_products_by_category(api_client):
 
         for product in data["products"]:
             assert product["category"] == "smartphones"
+
 
 @pytest.mark.api
 @pytest.mark.parametrize(
@@ -115,6 +122,7 @@ def test_get_products_by_different_categories(api_client, category):
 
         for product in data["products"]:
             assert product["category"] == category
+
 
 @pytest.mark.api
 @pytest.mark.parametrize(
@@ -151,6 +159,7 @@ def test_sort_products(api_client, sort_by, order):
             assert values == sorted(values)
         else:
             assert values == sorted(values, reverse=True)
+
 
 @pytest.mark.api
 @pytest.mark.parametrize(

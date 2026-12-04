@@ -1,6 +1,7 @@
 import pytest
 import allure
 
+
 @pytest.mark.api
 @allure.title("Успешная авторизация пользователя")
 def test_login_success(api_client):
@@ -23,6 +24,7 @@ def test_login_success(api_client):
         assert data["accessToken"]
         assert data["refreshToken"]
 
+
 @pytest.mark.api
 @allure.title("Авторизация с неверным паролем")
 def test_login_with_wrong_password(api_client):
@@ -37,6 +39,7 @@ def test_login_with_wrong_password(api_client):
 
     with allure.step("Проверить статус 400"):
         assert response.status_code == 400
+
 
 @pytest.mark.api
 @allure.title("Авторизация несуществующего пользователя")

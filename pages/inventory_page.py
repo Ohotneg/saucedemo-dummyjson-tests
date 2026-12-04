@@ -3,6 +3,7 @@ from selenium.webdriver.support.ui import Select
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+
 class InventoryPage:
     TITLE = (By.CLASS_NAME, "title")
     PRODUCTS = (By.CLASS_NAME, "inventory_item")
