@@ -12,6 +12,12 @@ pipeline {
             }
         }
 
+        stage('Code Style') {
+            steps {
+                sh 'docker compose run --build --rm --no-deps tests flake8 .'
+            }
+        }
+
         stage('Run tests') {
             steps {
                 sh 'docker compose up --build --exit-code-from tests'
