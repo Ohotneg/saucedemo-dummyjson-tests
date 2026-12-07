@@ -17,4 +17,4 @@ services:
       - ./allure-results:/app/allure-results
     depends_on:
       - selenium
-    command: pytest --clean-alluredir --alluredir=allure-results -v
+    command: pytest --clean-alluredir --alluredir=allure-results -n 2 -v
